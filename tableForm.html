@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Form Home Work</title>
+</head>
+
+<body>
+    <div id="Details">
+        <h1>Student Details</h1>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email Id" required>
+        <input type="number" placeholder="Number" required>
+        <button id="BtnSumbit">Sumbit</button>
+    </div>
+
+
+    <div id="TableDetails">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email ID</th>
+                <th>Number</th>
+            </tr>
+        </table>
+    </div>
+    <script>
+        let submit = document.getElementById("BtnSumbit");
+
+        submit.addEventListener("click", function () {
+
+            let name = document.querySelector("#Details input:nth-of-type(1)").value;
+            let email = document.querySelector("#Details input:nth-of-type(2)").value;
+            let number = document.querySelector("#Details input:nth-of-type(3)").value;
+
+            let table = document.querySelector("#TableDetails table");
+
+            let row = document.createElement("tr");
+
+            let nameCell = document.createElement("td");
+            let emailCell = document.createElement("td");
+            let numberCell = document.createElement("td");
+
+            nameCell.textContent = name;
+            emailCell.textContent = email;
+            numberCell.textContent = number;
+
+            row.appendChild(nameCell);
+            row.appendChild(emailCell);
+            row.appendChild(numberCell);
+
+            table.appendChild(row);
+
+            document.querySelectorAll("#Details input").forEach(function (input) {
+                input.value = "";
+            });
+
+        });
+    </script>
+</body>
+
+</html>
