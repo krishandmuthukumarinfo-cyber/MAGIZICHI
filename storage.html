@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Storage</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            color: #222;
+            transition: 0.3s;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 50px auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #d92343;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #d92343;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a91530;
+        }
+
+        h3 {
+            margin-top: 15px;
+        }
+
+        /* Dark Theme */
+
+        body.dark {
+            background: #160c0d;
+            color: white;
+        }
+
+        body.dark .card {
+            background: #2a1518;
+            color: white;
+        }
+
+        body.dark input {
+            background: #351d20;
+            color: white;
+            border-color: #704047;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>JavaScript Storage</h1>
+
+        <!-- LocalStorage -->
+
+        <section class="card">
+
+            <h2>LocalStorage</h2>
+
+            <input type="text" id="nameInput"
+                placeholder="Enter your name">
+
+            <button onclick="saveName()">Save Name</button>
+
+            <h3 id="displayName">
+                Your name will appear here
+            </h3>
+
+        </section>
+
+
+        <!-- SessionStorage -->
+
+        <section class="card">
+
+            <h2>SessionStorage</h2>
+
+            <h3>
+                Counter: <span id="counter">0</span>
+            </h3>
+
+            <button onclick="increaseCounter()">
+                Increase Counter
+            </button>
+
+        </section>
+
+
+        <!-- Cookies -->
+
+        <section class="card">
+
+            <h2>Cookies</h2>
+
+            <button onclick="changeTheme('dark')">
+                Dark Mode
+            </button>
+
+            <button onclick="changeTheme('light')">
+                Light Mode
+            </button>
+
+            <p id="themeStatus">Current Theme</p>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        // LOCAL STORAGE
+
+        let savedName = localStorage.getItem("username");
+
+        if (savedName) {
+            document.getElementById("displayName").innerText =
+                "Welcome " + savedName;
+        }
+
+        function saveName() {
+
+            let name = document.getElementById("nameInput").value;
+
+            if (name.trim() === "") {
+                alert("Please enter your name");
+                return;
+            }
+
+            localStorage.setItem("username", name);
+
+            document.getElementById("displayName").innerText =
+                "Welcome " + name;
+
+            document.getElementById("nameInput").value = "";
+        }
+
+
+        // SESSION STORAGE
+
+        let count = Number(sessionStorage.getItem("counter")) || 0;
+
+        document.getElementById("counter").innerText = count;
+
+        function increaseCounter() {
+
+            count++;
+
+            sessionStorage.setItem("counter", count);
+
+            document.getElementById("counter").innerText = count;
+        }
+
+
+        // COOKIES
+
+        function setCookie(name, value, days) {
+
+            let date = new Date();
+
+            date.setTime(
+                date.getTime() + (days * 24 * 60 * 60 * 1000)
+            );
+
+            document.cookie =
+                name + "=" + value +
+                "; expires=" + date.toUTCString() +
+                "; path=/; SameSite=Lax";
+        }
+
+
+        function getCookie(name) {
+
+            let cookies = document.cookie.split("; ");
+
+            for (let cookie of cookies) {
+
+                let parts = cookie.split("=");
+
+                if (parts[0] === name) {
+                    return parts.slice(1).join("=");
+                }
+            }
+
+            return "";
+        }
+
+
+        function changeTheme(theme) {
+
+            setCookie("theme", theme, 7);
+
+            applyTheme(theme);
+        }
+
+
+        function applyTheme(theme) {
+
+            document.body.className = theme;
+
+            document.getElementById("themeStatus").innerText =
+                "Current Theme: " + theme;
+        }
+
+
+        // LOAD SAVED THEME
+
+        let savedTheme = getCookie("theme") || "light";
+
+        applyTheme(savedTheme);
+
+    </script>
+
+</body>
+</html>
