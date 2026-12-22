@@ -1,0 +1,92 @@
+/* Individual Product Card */
+.props-container > .props-container {
+    width: 100%;
+    height: 500px;
+    min-width: 0;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    transition: all 0.3s ease;
+}
+
+/* Card Hover */
+.props-container > .props-container:hover {
+    transform: translateY(-8px);
+    border-color: #c41230;
+    box-shadow: 0 15px 30px rgba(180, 0, 0, 0.15);
+}
+
+/* Product Image */
+.props-img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    transition: 0.3s ease;
+}
+
+.props-container > .props-container:hover .props-img {
+    transform: scale(1.05);
+}
+
+/* Product Name */
+.props-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222222;
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* Product Price */
+.props-price {
+    font-size: 23px;
+    font-weight: 800;
+    color: #b5121b;
+    margin: 10px 0;
+}
+
+/* Product Rating */
+.props-rate {
+    font-size: 16px;
+    font-weight: 600;
+    color: #d99b00;
+    margin: 10px 0 20px;
+}
+
+/* Add To Cart Button */
+.props-btn {
+    width: 100%;
+    padding: 13px;
+
+    background: linear-gradient(135deg, #c41230, #850016);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.props-btn:hover {
+    background: linear-gradient(135deg, #850016, #c41230);
+    box-shadow: 0 5px 15px rgba(196, 18, 48, 0.3);
+}
+
+/* Button Click */
+.props-btn:active {
+    transform: scale(0.97);
+}

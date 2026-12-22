@@ -1,0 +1,253 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #08090d;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+.div-sample {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 40px;
+
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(255, 0, 55, 0.22), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(255, 55, 0, 0.15), transparent 35%),
+        radial-gradient(ellipse at 50% 50%, #251016, transparent 75%),
+        linear-gradient(135deg, #08090d, #160b10, #08090d);
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* BACKGROUND LIGHT EFFECT */
+.div-sample::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HEADING */
+.heading {
+    width: 100%;
+    font-size: 35px;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #ffb3b8,
+        #ff2638,
+        #ff7580,
+        #ffffff
+    );
+
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: shineText 5s linear infinite;
+
+    margin-bottom: 15px;
+    padding-bottom: 20px;
+    position: relative;
+
+    filter: drop-shadow(0 0 15px rgba(255, 0, 40, 0.35));
+}
+
+/* HEADING UNDERLINE */
+.heading::after {
+    content: '';
+    position: absolute;
+    width: 130px;
+    height: 2px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        #ff003c,
+        #ff758f,
+        #ff003c
+    );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 10px #ff003c,
+        0 0 25px rgba(255, 0, 60, 0.7);
+}
+
+/* HEADING ANIMATION */
+@keyframes shineText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* SHOE CARD */
+.container-shoe {
+    width: 290px;
+    padding: 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(48, 24, 32, 0.95),
+        rgba(17, 15, 21, 0.98)
+    );
+
+    border: 1px solid rgba(255, 65, 90, 0.25);
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+
+    backdrop-filter: blur(15px);
+
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.container-shoe:hover {
+    transform: translateY(-12px);
+    border-color: #ff294f;
+
+    box-shadow:
+        0 20px 45px rgba(255, 0, 55, 0.2),
+        0 0 20px rgba(255, 0, 55, 0.12);
+}
+
+/* SHOE IMAGE */
+.img-shoe {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 15px;
+
+    transition: transform 0.5s ease;
+}
+
+.container-shoe:hover .img-shoe {
+    transform: scale(1.06);
+}
+
+/* SHOE NAME */
+.name-shoe {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+/* PRICE */
+.price-shoe {
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 10px;
+
+    background: linear-gradient(90deg, #ff304f, #ff9a9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* RATING */
+.rate-shoe {
+    color: #ffd166;
+    font-size: 15px;
+    margin: 13px 0 20px;
+}
+
+/* BUTTON */
+.btn-shoe {
+    width: 100%;
+    padding: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #ff1744,
+        #d50032,
+        #990022
+    );
+
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 5px 20px rgba(255, 0, 55, 0.2);
+}
+
+.btn-shoe:hover {
+    background: linear-gradient(135deg, #ffffff, #ffdce2);
+    color: #d50032;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(255, 0, 55, 0.35);
+}
+
+.btn-shoe:active {
+    transform: scale(0.96);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+
+    .div-sample {
+        padding: 65px 18px;
+        gap: 25px;
+    }
+
+    .heading {
+        font-size: 29px;
+        letter-spacing: 2px;
+    }
+
+    .container-shoe {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .div-sample {
+        padding: 70px 25px;
+    }
+}

@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f7f7;
+}
+
+/* Store Heading */
+.props-h1 {
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #c41230, #65000b);
+    box-shadow: 0 5px 20px rgba(100, 0, 0, 0.15);
+}
+
+/* Main Product Container */
+body #root > .props-container {
+    width: 100%;
+    min-height: 75vh;
+    padding: 35px 25px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+
+    background: #fff5f5;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1000px) {
+    body #root > .props-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 550px) {
+    .props-h1 {
+        font-size: 24px;
+        padding: 20px;
+    }
+
+    body #root > .props-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
