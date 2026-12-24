@@ -1,92 +1,220 @@
-/* Individual Product Card */
-.props-container > .props-container {
+/* MAIN PRODUCT CARD */
+.props-card {
     width: 100%;
-    height: 500px;
-    min-width: 0;
-    padding: 20px;
+    padding: 18px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    background: #ffffff;
-    border: 1px solid #eeeeee;
-    border-radius: 18px;
+    background: linear-gradient(145deg,
+            #ffffff,
+            #fff0f1);
 
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
-    transition: all 0.3s ease;
+    border: 1px solid #f5d5da;
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(150, 0, 35, 0.08),
+        inset 0 1px 3px rgba(255, 255, 255, 0.9);
+
+    transition: all 0.35s ease;
 }
 
-/* Card Hover */
-.props-container > .props-container:hover {
-    transform: translateY(-8px);
-    border-color: #c41230;
-    box-shadow: 0 15px 30px rgba(180, 0, 0, 0.15);
+/* CARD HOVER */
+.props-card:hover {
+    transform: translateY(-9px);
+
+    box-shadow:
+        0 18px 35px rgba(150, 0, 35, 0.16);
+
+    border-color: #d98a9b;
 }
 
-/* Product Image */
+/* PRODUCT IMAGE */
 .props-img {
     width: 100%;
-    height: 220px;
+    height: 210px;
+
     object-fit: contain;
-    margin-bottom: 15px;
-    transition: 0.3s ease;
+
+    padding: 12px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(135deg,
+            #fffafa,
+            #fce8eb);
+
+    transition: transform 0.4s ease;
 }
 
-.props-container > .props-container:hover .props-img {
+.props-card:hover .props-img {
     transform: scale(1.05);
 }
 
-/* Product Name */
+/* PRODUCT NAME */
 .props-name {
-    font-size: 20px;
-    font-weight: 700;
-    color: #222222;
-    text-align: center;
-    margin: 10px 0;
-}
-
-/* Product Price */
-.props-price {
-    font-size: 23px;
-    font-weight: 800;
-    color: #b5121b;
-    margin: 10px 0;
-}
-
-/* Product Rating */
-.props-rate {
-    font-size: 16px;
-    font-weight: 600;
-    color: #d99b00;
-    margin: 10px 0 20px;
-}
-
-/* Add To Cart Button */
-.props-btn {
     width: 100%;
-    padding: 13px;
+    margin-top: 18px;
 
-    background: linear-gradient(135deg, #c41230, #850016);
-    color: #ffffff;
+    text-align: center;
+
+    color: #292020;
+
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* PRODUCT PRICE */
+.props-price {
+    width: 100%;
+    margin-top: 12px;
+
+    color: #b00028;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    text-align: left;
+}
+
+/* PRODUCT RATING */
+.props-rate {
+    width: 100%;
+    margin-top: 10px;
+
+    color: #bd8510;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* COUNTER */
+.counter {
+    width: 150px;
+    height: 48px;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 5px 8px;
+    margin: 15px auto;
+
+    background: #fff0f3;
+    border: 1px solid #e8b5c0;
+    border-radius: 12px;
+}
+
+/* BUTTON CLICK FEEL */
+.inc-btn,
+.dec-btn {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #e20d3b, #85001d);
+
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        background 0.2s ease;
+
+    box-shadow:
+        0 4px 0 #570016,
+        0 6px px rgba(120, 0, 30, 0.2);
+}
+
+/* HOVER EFFECT */
+.inc-btn:hover,
+.dec-btn:hover {
+    background: linear-gradient(135deg, #ff315b, #a00025);
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 0 #570016,
+        0 2px 2px rgba(120, 0, 30, 0.25);
+}
+
+/* CLICK / PRESS EFFECT */
+.inc-btn:active,
+.dec-btn:active {
+    transform: translateY(4px) scale(0.94);
+
+    box-shadow:
+        0 0 0 #570016,
+        0 2px 4px rgba(120, 0, 30, 0.2);
+
+    background: linear-gradient(135deg, #85001d, #5c0013);
+}
+
+/* NUMBER */
+.para-counter {
+    min-width: 25px;
+    text-align: center;
+
+    color: #8c001d;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* ADD TO CART BUTTON */
+.props-btn {
+    width: 100%;
+
+    margin-top: 16px;
+    padding: 13px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(110deg,
+            #d20b32,
+            #a50025,
+            #740018);
+
+    color: white;
 
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
     cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(160, 0, 35, 0.2);
 
     transition: all 0.3s ease;
 }
 
-/* Button Hover */
+/* BUTTON HOVER */
 .props-btn:hover {
-    background: linear-gradient(135deg, #850016, #c41230);
-    box-shadow: 0 5px 15px rgba(196, 18, 48, 0.3);
+    background: linear-gradient(110deg,
+            #85001d,
+            #d20b32);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(160, 0, 35, 0.3);
 }
 
-/* Button Click */
+/* BUTTON CLICK */
 .props-btn:active {
     transform: scale(0.97);
 }
