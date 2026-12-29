@@ -1,0 +1,773 @@
+/* =====================================================
+   KIDS ACADEMY — ULTRA PREMIUM UI
+   SUNSET ORANGE / AMBER / PEARL
+   FULL WIDTH • GLASS • GLOSSY • ANIMATED
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 65px 25px;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(255, 232, 164, .55), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(255, 105, 35, .55), transparent 38%),
+        linear-gradient(125deg,
+            #a93608,
+            #e85b0c,
+            #ff8c24,
+            #f6a33b,
+            #d94a08);
+
+    background-size: 200% 200%;
+
+    animation: bgFlow 15s ease infinite;
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* =====================================================
+   ANIMATED BACKGROUND LIGHTS
+===================================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 550px;
+    height: 550px;
+
+    top: -180px;
+    left: -150px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+            rgba(255, 235, 180, .45),
+            rgba(255, 180, 70, .12) 45%,
+            transparent 70%);
+
+    filter: blur(25px);
+
+    animation: lightOne 12s ease-in-out infinite alternate;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 600px;
+    height: 600px;
+
+    right: -180px;
+    bottom: -200px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+            rgba(255, 225, 160, .4),
+            rgba(255, 115, 30, .12) 45%,
+            transparent 70%);
+
+    filter: blur(35px);
+
+    animation: lightTwo 14s ease-in-out infinite alternate;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =====================================================
+   MAIN STUDENT CARD
+===================================================== */
+
+.student-form-container {
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 58px 65px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    isolation: isolate;
+
+    border-radius: 32px;
+
+    background: linear-gradient(145deg,
+            rgba(255, 250, 239, .97),
+            rgba(255, 237, 215, .94),
+            rgba(255, 248, 234, .97));
+
+    border: 1px solid rgba(255, 255, 255, .95);
+
+    box-shadow:
+        0 40px 100px rgba(87, 31, 5, .32),
+        0 15px 35px rgba(125, 53, 12, .18),
+        inset 0 2px 3px rgba(255, 255, 255, .95),
+        inset 0 -2px 8px rgba(209, 111, 34, .08);
+
+    overflow: hidden;
+
+    animation: cardAppear 1s cubic-bezier(.16, 1, .3, 1) both;
+
+    transition:
+        transform .5s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .5s ease;
+}
+
+/* Premium moving border */
+
+.student-form-container::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    padding: 2px;
+
+    background: linear-gradient(120deg,
+            #ffffff,
+            #ffb45f,
+            #fff1d6,
+            #ff7a22,
+            #ffffff);
+
+    background-size: 300% 300%;
+
+    animation: borderFlow 7s linear infinite;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Moving glossy reflection */
+
+.student-form-container::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -50%;
+    left: -100%;
+
+    width: 55%;
+    height: 200%;
+
+    background: linear-gradient(105deg,
+            transparent,
+            rgba(255, 255, 255, .35),
+            transparent);
+
+    transform: rotate(15deg);
+
+    animation: cardReflection 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.student-form-container:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 50px 110px rgba(87, 31, 5, .38),
+        0 20px 40px rgba(125, 53, 12, .22),
+        inset 0 2px 5px white;
+}
+
+/* =====================================================
+   HEADING DESIGN
+===================================================== */
+
+.student-form-container-heading {
+
+    font-size: clamp(32px, 5vw, 46px);
+
+    font-weight: 800;
+
+    text-align: center;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 10px;
+
+    background: linear-gradient(90deg,
+            #a93808,
+            #ff7b16,
+            #e64e08,
+            #ff9b2f,
+            #a93808);
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation: titleFlow 6s linear infinite;
+
+    position: relative;
+    z-index: 2;
+}
+
+.student-form-container-heading2 {
+
+    text-align: center;
+
+    color: #a66a3c;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 35px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================================
+   LABELS
+===================================================== */
+
+.student-form-container>label {
+
+    color: #713b1c;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: .3px;
+
+    margin-top: 19px;
+    margin-bottom: 9px;
+
+    transition: .3s ease;
+
+    position: relative;
+    z-index: 2;
+}
+
+.student-form-container>label:hover {
+
+    color: #ed690d;
+
+    transform: translateX(5px);
+}
+
+/* =====================================================
+   TEXT INPUTS
+===================================================== */
+
+.student-form-container>input {
+
+    width: 100%;
+    height: 58px;
+
+    padding: 0 20px;
+
+    border-radius: 14px;
+
+    border: 1.5px solid #ead5bd;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, .78);
+
+    color: #673817;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    box-shadow:
+        0 3px 10px rgba(120, 66, 25, .04),
+        inset 0 2px 5px rgba(255, 255, 255, .8);
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease,
+        background .35s ease;
+
+    position: relative;
+    z-index: 2;
+}
+
+.student-form-container>input::placeholder {
+
+    color: #b99b7f;
+
+    font-size: 13px;
+
+    font-weight: 400;
+}
+
+.student-form-container>input:hover {
+
+    border-color: #f3a14b;
+
+    background: #fffdf9;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(220, 110, 28, .10);
+}
+
+.student-form-container>input:focus {
+
+    border-color: #f07816;
+
+    background: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 137, 43, .13),
+        0 12px 25px rgba(220, 110, 28, .13);
+}
+
+/* =====================================================
+   GENDER — INTERACTIVE RADIO AREA
+===================================================== */
+
+.student-form-container>div {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 16px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(120deg,
+            #fff1df,
+            #fff9ef);
+
+    border: 1px solid #f0d8ba;
+
+    transition: .35s ease;
+
+    position: relative;
+    z-index: 2;
+}
+
+.student-form-container>div:hover {
+
+    border-color: #f3a14b;
+
+    box-shadow: 0 8px 22px rgba(220, 110, 28, .09);
+}
+
+.student-form-container>div label {
+
+    min-height: 42px;
+
+    padding: 8px 16px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, .8);
+
+    border: 1px solid #f1dfc9;
+
+    color: #75421f;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+.student-form-container>div label:hover {
+
+    background: #fff0df;
+
+    border-color: #ff9b42;
+
+    color: #e65c08;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 15px rgba(230, 92, 8, .10);
+}
+
+.student-form-container input[type="radio"] {
+
+    width: 18px;
+    height: 18px;
+
+    accent-color: #f07816;
+
+    cursor: pointer;
+}
+
+/* =====================================================
+   COURSE SELECT
+===================================================== */
+
+.student-form-container>select {
+
+    width: 100%;
+    height: 58px;
+
+    padding: 0 20px;
+
+    border-radius: 14px;
+
+    border: 1.5px solid #ead5bd;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, .85);
+
+    color: #75421f;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(120, 66, 25, .04);
+
+    transition: all .35s ease;
+
+    position: relative;
+    z-index: 2;
+}
+
+.student-form-container>select:hover {
+
+    border-color: #f3a14b;
+
+    background: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(220, 110, 28, .10);
+}
+
+.student-form-container>select:focus {
+
+    border-color: #f07816;
+
+    box-shadow:
+        0 0 0 4px rgba(255, 137, 43, .13),
+        0 10px 20px rgba(220, 110, 28, .10);
+}
+
+.student-form-container>select option {
+
+    background: #fff8ee;
+
+    color: #713b1c;
+
+    font-family: inherit;
+}
+
+/* =====================================================
+   SUBMIT BUTTON
+===================================================== */
+
+.student-form-container button {
+
+    width: 100%;
+    height: 62px;
+
+    margin-top: 35px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(110deg,
+            #b84006,
+            #f16b0c,
+            #ff9b25,
+            #ed5b05,
+            #b84006);
+
+    background-size: 300% 100%;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 25px rgba(204, 76, 5, .27),
+        inset 0 2px 2px rgba(255, 255, 255, .3);
+
+    animation: buttonFlow 6s linear infinite;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.student-form-container button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 55%;
+    height: 100%;
+
+    background: linear-gradient(110deg,
+            transparent,
+            rgba(255, 255, 255, .4),
+            transparent);
+
+    transform: skewX(-20deg);
+
+    transition: .6s ease;
+}
+
+.student-form-container button:hover::before {
+
+    left: 150%;
+}
+
+.student-form-container button:hover {
+
+    transform: translateY(-5px) scale(1.015);
+
+    box-shadow:
+        0 18px 35px rgba(204, 76, 5, .35),
+        0 0 25px rgba(255, 160, 55, .2);
+}
+
+.student-form-container button:active {
+
+    transform: scale(.97);
+}
+
+/* =====================================================
+   ANIMATION KEYFRAMES
+===================================================== */
+
+@keyframes bgFlow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes lightOne {
+
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(130px, 100px) scale(1.3);
+    }
+}
+
+@keyframes lightTwo {
+
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-130px, -100px) scale(1.25);
+    }
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(70px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cardReflection {
+
+    0%,
+    65% {
+        left: -100%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+@keyframes borderFlow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+@keyframes titleFlow {
+
+    to {
+        background-position: 250% center;
+    }
+}
+
+@keyframes buttonFlow {
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 25px 14px;
+    }
+
+    .student-form-container {
+
+        padding: 35px 22px;
+
+        border-radius: 24px;
+    }
+
+    .student-form-container-heading {
+
+        font-size: 30px;
+    }
+
+    .student-form-container-heading2 {
+
+        font-size: 11px;
+
+        letter-spacing: 1.5px;
+
+        margin-bottom: 25px;
+    }
+
+    .student-form-container>div {
+
+        gap: 9px;
+    }
+
+    .student-form-container>div label {
+
+        padding: 8px 11px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
