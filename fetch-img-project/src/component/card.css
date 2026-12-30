@@ -1,0 +1,564 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   LUXURY PRODUCT DASHBOARD
+   MILD ORANGE - PEACH - CREAM
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #1c130e;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.Container {
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 65px 6% 90px;
+
+    text-align: center;
+
+    position: relative;
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 20%,
+            rgba(255, 130, 60, .25),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 90% 70%,
+            rgba(255, 190, 120, .18),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #1c130e,
+            #392216,
+            #281a13,
+            #1c130e
+        );
+
+    background-size: 200% 200%;
+
+    animation: backgroundFlow 16s ease infinite;
+}
+
+@keyframes backgroundFlow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =========================================
+   BACKGROUND LIQUID WAVE
+========================================= */
+
+.Container::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 200%;
+    height: 450px;
+
+    left: -50%;
+    bottom: -190px;
+
+    border-radius: 45%;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 120, 70, .22),
+        rgba(255, 190, 120, .18),
+        rgba(255, 140, 60, .22),
+        rgba(255, 220, 170, .12)
+    );
+
+    filter: blur(65px);
+
+    animation: waveOne 14s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+@keyframes waveOne {
+
+    0% {
+        transform: translateX(-10%) rotate(-8deg);
+        border-radius: 40% 60% 50% 50%;
+    }
+
+    50% {
+        transform: translateX(8%) rotate(8deg);
+        border-radius: 55% 45% 40% 60%;
+    }
+
+    100% {
+        transform: translateX(-5%) rotate(-5deg);
+        border-radius: 45% 55% 60% 40%;
+    }
+}
+
+/* =========================================
+   SECOND WAVE
+========================================= */
+
+.Container::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180%;
+    height: 350px;
+
+    left: -40%;
+    top: 25%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 100, 50, .13),
+        rgba(255, 180, 100, .20),
+        rgba(255, 210, 160, .12)
+    );
+
+    filter: blur(85px);
+
+    animation: waveTwo 19s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+@keyframes waveTwo {
+
+    0% {
+        transform: translateX(10%) translateY(-40px) rotate(10deg);
+    }
+
+    50% {
+        transform: translateX(-10%) translateY(50px) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateX(5%) translateY(-20px) rotate(5deg);
+    }
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.Container > h1 {
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(35px, 5vw, 52px);
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 60px;
+
+    position: relative;
+    z-index: 2;
+
+    background: linear-gradient(
+        90deg,
+        #ffe1bd,
+        #ffad70,
+        #fff0d9,
+        #ff8f50,
+        #ffe1bd
+    );
+
+    background-size: 300% 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: headingFlow 6s ease infinite;
+
+    filter: drop-shadow(
+        0 5px 15px rgba(255, 150, 80, .2)
+    );
+}
+
+@keyframes headingFlow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =========================================
+   PRODUCT CARDS
+========================================= */
+
+.Container > div:not(:first-child) {
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    vertical-align: top;
+
+    text-align: left;
+
+    width: calc(25% - 24px);
+
+    min-height: 370px;
+
+    margin: 12px;
+
+    padding: 22px;
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(255, 190, 140, .15),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .12),
+            rgba(255, 255, 255, .045)
+        );
+
+    border: 1px solid rgba(255, 195, 150, .22);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .25),
+        inset 0 1px 1px rgba(255, 255, 255, .12);
+
+    animation:
+        productEntrance .9s ease both,
+        productFloat 6s ease-in-out infinite;
+
+    transition:
+        transform .45s ease,
+        border-color .45s ease,
+        box-shadow .45s ease;
+}
+
+/* =========================================
+   CARD ENTRY ANIMATION
+========================================= */
+
+@keyframes productEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.9);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   FLOATING ANIMATION
+========================================= */
+
+@keyframes productFloat {
+
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+/* =========================================
+   ANIMATED CARD BORDER
+========================================= */
+
+.Container > div:not(:first-child)::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    padding: 2px;
+
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from 0deg,
+        #ff9955,
+        #ffd19c,
+        #fff0d9,
+        #ffb36b,
+        #e87536,
+        #ff9955
+    );
+
+    animation: borderRotate 6s linear infinite;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+@keyframes borderRotate {
+
+    to {
+        transform: rotate(360deg);
+        filter: hue-rotate(40deg);
+    }
+}
+
+/* =========================================
+   GLOSSY SHINE EFFECT
+========================================= */
+
+.Container > div:not(:first-child) {
+    background-clip: padding-box;
+}
+
+.Container > div:not(:first-child):hover {
+
+    transform: translateY(-13px) scale(1.025);
+
+    border-color: rgba(255, 180, 120, .7);
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, .35),
+        0 0 30px rgba(255, 150, 80, .15),
+        inset 0 0 20px rgba(255, 255, 255, .05);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.Container > div:not(:first-child) img {
+
+    width: 100%;
+
+    height: 185px;
+
+    object-fit: contain;
+
+    padding: 15px;
+
+    margin-bottom: 22px;
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 200, 150, .18),
+            rgba(255, 255, 255, .04)
+        );
+
+    position: relative;
+
+    z-index: 2;
+
+    transition:
+        transform .5s ease,
+        filter .5s ease;
+}
+
+.Container > div:not(:first-child):hover img {
+
+    transform: scale(1.09) rotate(-2deg);
+
+    filter:
+        drop-shadow(0 12px 15px rgba(255, 150, 80, .25))
+        brightness(1.08);
+}
+
+/* =========================================
+   PRODUCT TITLE
+========================================= */
+
+.Container > div:not(:first-child) h1 {
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    color: #ffe0c1;
+
+    line-height: 1.5;
+
+    margin-bottom: 14px;
+
+    position: relative;
+
+    z-index: 3;
+
+    transition: .35s ease;
+}
+
+.Container > div:not(:first-child):hover h1 {
+
+    color: #ffbd87;
+
+    transform: translateX(4px);
+}
+
+/* =========================================
+   PRODUCT PRICE
+========================================= */
+
+.Container > div:not(:first-child) p:first-of-type {
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    color: #ffad70;
+
+    margin-bottom: 12px;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+/* =========================================
+   PRODUCT RATING
+========================================= */
+
+.Container > div:not(:first-child) p:last-of-type {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #ffe0a0;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .Container > div:not(:first-child) {
+        width: calc(33.333% - 24px);
+    }
+}
+
+@media (max-width: 800px) {
+
+    .Container > div:not(:first-child) {
+        width: calc(50% - 24px);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .Container {
+        padding: 40px 15px 70px;
+    }
+
+    .Container > h1 {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .Container > div:not(:first-child) {
+        width: 100%;
+        margin: 12px 0;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .Container,
+    .Container::before,
+    .Container::after,
+    .Container > h1,
+    .Container > div,
+    .Container > div::before,
+    .Container > div img {
+
+        animation: none !important;
+        transition: none !important;
+    }
+}
